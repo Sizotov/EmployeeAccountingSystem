@@ -4,14 +4,14 @@ package tutorial;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        AgeProcessor processor = new AgeProcessor();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        // Пример 1
+        String input1 = "Иван,28,Инженер;Олег,34,HR;Денис,45,Маркетинг;Анна,30,Инженер;Борис,24,IT";
+        System.out.println(processor.processEmployeeData(input1));  // Output: 24 30 45
+
+        // Пример 2
+        String input2 = "Павел,28,Инженер;Елена,34,Маркетинг";
+        System.out.println(processor.processEmployeeData(input2));  // Output: 28 31 34
     }
 }
